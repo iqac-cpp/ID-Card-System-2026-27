@@ -70,7 +70,7 @@
       <article class="module">
         <div class="category">Students</div>
         <h3>Student ID Cards</h3>
-        <p>Apply for a student ID card and check the status of your application.</p>
+        <p>Retrieve your academic details before applying for a student ID card.</p>
         <a class="module-action" data-destination="student.html" data-module="student" role="link" tabindex="0" aria-disabled="true">
           <span class="action-label">Not yet open</span><span aria-hidden="true">→</span>
         </a>
@@ -104,7 +104,7 @@
     // Change a value to true only after the matching page is uploaded and tested.
     // Backend authorization must always be enforced independently.
     const modules = {
-      student: {ready:false, label:'Open student portal', name:'Student ID Cards'},
+      student: {ready:true, label:'Open student lookup', name:'Student ID Cards'},
       staff: {ready:false, label:'Open staff portal', name:'Staff ID Cards'},
       admin: {ready:false, label:'Administrative login', name:'Administration'}
     };
@@ -135,7 +135,7 @@
     }
     if (Object.values(modules).every(module => module.ready)) note.hidden = true;
     else if (Object.values(modules).some(module => module.ready)) {
-      note.textContent = 'Some portals are not open yet. Please check the availability shown above.';
+      note.textContent = 'Student lookup is open. Application submission, staff and administration portals will open after backend configuration.';
     }
   </script>
 </body>
